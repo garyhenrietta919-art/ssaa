@@ -1,0 +1,317 @@
+
+            <!DOCTYPE html><html lang="zh-CN"><head><meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" /><title>张龙祥的个人作品集</title><script src="https://cdn.tailwindcss.com"></script><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&display=swap" rel="stylesheet"><style>
+          html { background-image: url('https://images.unsplash.com/photo-1519681393784-d120267933ba?q=80&w=2560&auto=format&fit=crop'); background-size: cover; background-position: center center; background-attachment: fixed; }
+          body { font-family: 'Inter', '思源黑体', sans-serif; scroll-behavior: smooth; background-color: rgba(248, 250, 252, 0.85); }
+          @keyframes fade-in { from { opacity: 0; } to { opacity: 1; } } .animate-fade-in { animation: fade-in 0.3s ease-out forwards; } 
+          @keyframes scale-in { from { transform: scale(0.95); opacity: 0; } to { transform: scale(1); opacity: 1; } } .animate-scale-in { animation: scale-in 0.3s ease-out forwards; } 
+          @keyframes fade-in-up { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } } .animate-fade-in-up { animation: fade-in-up 1s ease-out 0.5s forwards; opacity: 0; }
+          .scroll-animator { opacity: 0; transition: opacity 0.6s ease-out; }
+          .scroll-animator.is-visible { opacity: 1; }
+          .stagger-item { opacity: 0; transform: translateY(20px); transition: opacity 0.6s ease-out, transform 0.6s ease-out; }
+          .is-visible .stagger-item { opacity: 1; transform: translateY(0); }
+          .interactive-section { transition: transform 0.4s cubic-bezier(0.25, 0.8, 0.25, 1), box-shadow 0.4s cubic-bezier(0.25, 0.8, 0.25, 1), border-color 0.4s ease; border: 1px solid transparent; }
+          .interactive-section:hover { transform: translateY(-10px) scale(1.02); box-shadow: 0 25px 50px -12px rgb(0 0 0 / 0.25); border-color: rgba(20, 184, 166, 0.4); }
+          .portfolio-item-static { transition: opacity 0.3s ease-in-out, transform 0.3s ease-in-out, box-shadow 0.3s ease-in-out; }
+          .portfolio-item-static:hover { transform: translateY(-6px); box-shadow: 0 0 25px -5px rgb(20 184 166 / 0.4), 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1); }
+          .experience-item-static .timeline-dot { transition: transform 0.2s ease-out, background-color 0.2s ease-out; }
+          .experience-item-static:hover .timeline-dot { transform: scale(1.2); background-color: rgb(20 184 166 / 0.5); }
+          .skill-tag-static { transition: all 0.2s ease-out; }
+          .skill-tag-static:hover { background-color: rgb(20 184 166 / 1); color: white; transform: translateY(-2px) scale(1.05); }
+        </style></head>
+            <body>
+                <section id="splash-screen" class="fixed inset-0 z-[100] flex flex-col items-center justify-center bg-cover bg-center text-white transition-opacity duration-700 ease-in-out" style="background-image: linear-gradient(to bottom, rgba(0,0,0,0.4), rgba(0,0,0,0.2)), url('https://images.unsplash.com/photo-1506744038136-46273834b3fb?q=80&w=2070&auto=format&fit=crop');">
+                    <div class="text-center animate-fade-in-up">
+                        <h1 class="text-4xl sm:text-6xl font-bold tracking-tight" style="text-shadow: 0 2px 10px rgba(0,0,0,0.5);">将创意融入数字，用代码构建未来</h1>
+                        <p class="mt-4 text-lg sm:text-xl text-white/80" style="text-shadow: 0 2px 10px rgba(0,0,0,0.5);">探索我的数字媒体世界</p>
+                        <button id="enter-btn" class="mt-8 px-8 py-3 border-2 border-white rounded-full font-semibold transition-all duration-300 hover:bg-white hover:text-slate-800">进入作品集</button>
+                    </div>
+                </section>
+                <div id="loader" class="hidden fixed inset-0 z-[99] items-center justify-center h-screen"><div class="flex space-x-2"><div class="w-4 h-4 bg-teal-400 rounded-full animate-bounce" style="animation-delay: 0s;"></div><div class="w-4 h-4 bg-slate-400 rounded-full animate-bounce" style="animation-delay: 0.2s;"></div><div class="w-4 h-4 bg-teal-400 rounded-full animate-bounce" style="animation-delay: 0.4s;"></div></div></div>
+                <div id="app-content" class="min-h-screen hidden">
+                    <header id="header" class="sticky top-0 left-0 right-0 z-40 bg-transparent transition-all duration-300"><div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8"><div class="flex items-center justify-between h-20"><div class="flex-shrink-0"><a href="#" class="text-xl font-bold text-slate-800">张龙祥</a></div><nav class="hidden md:block"><ul class="flex items-baseline space-x-1">
+                        <li><a href="#about" class="px-3 py-2 text-sm font-medium rounded-md text-slate-600 hover:text-teal-600">关于我</a></li><li><a href="#education" class="px-3 py-2 text-sm font-medium rounded-md text-slate-600 hover:text-teal-600">教育背景</a></li><li><a href="#experience" class="px-3 py-2 text-sm font-medium rounded-md text-slate-600 hover:text-teal-600">经历</a></li><li><a href="#skills" class="px-3 py-2 text-sm font-medium rounded-md text-slate-600 hover:text-teal-600">技能</a></li><li><a href="#portfolio" class="px-3 py-2 text-sm font-medium rounded-md text-slate-600 hover:text-teal-600">作品集</a></li><li><a href="#contact" class="px-3 py-2 text-sm font-medium rounded-md text-slate-600 hover:text-teal-600">联系我</a></li>
+                    </ul></nav></div></div></header>
+                    <main class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-24"><div class="space-y-12">
+                        <section id="hero" class="scroll-animator flex flex-col sm:flex-row items-center gap-8 scroll-mt-24">
+                             <img src="https://picsum.photos/seed/defaultuser/200/200" alt="张龙祥" class="w-32 h-32 rounded-full object-cover shadow-lg ring-4 ring-white" />
+                             <div class="text-center sm:text-left"><h1 class="text-3xl sm:text-4xl font-bold tracking-tight text-slate-800 stagger-item">张龙祥</h1><h2 class="mt-2 text-lg font-medium tracking-tight text-teal-600 sm:text-xl stagger-item">数字媒体技术专业毕业生</h2><p class="mt-3 max-w-lg leading-relaxed text-slate-500 stagger-item">热衷于通过视觉媒介讲述引人入胜的故事，寻求视频剪辑与新媒体运营方向的职业机会。</p><div class="mt-6 flex items-center justify-center sm:justify-start space-x-5 text-slate-500 stagger-item"><a href="mailto:1957103955@qq.com"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-6 h-6"><rect x="2" y="4" width="20" height="16" rx="2"></rect><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path></svg></a><a href="tel:17393990096"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-6 h-6"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg></a><a href="#"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-6 h-6"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path></svg></a></div></div>
+                        </section>
+                        <div class="space-y-12">
+                            <section id="about" class="scroll-animator scroll-mt-24 bg-white/85 backdrop-blur-sm p-6 sm:p-8 rounded-2xl shadow-sm interactive-section"><h2 class="text-xl sm:text-2xl font-bold text-slate-800 mb-8 stagger-item">关于我</h2><div class="space-y-4 text-slate-600 leading-relaxed"><p class="stagger-item">我是一名富有创造力和注重细节的数字媒体专业应届生。在校期间，我系统学习了虚拟交互设计、影视剪辑和3D建模等核心课程，并积极将理论知识应用于实践。</p><p class="stagger-item">在过往的实习中，我独立负责并完成了多项视频剪辑任务，不仅熟练掌握了Pr、AE等专业软件，也积累了从素材初筛到成片交付的全流程经验。我善于团队协作，并具备快速学习和解决问题的能力，渴望将我的专业技能和饱满热情投入到一份富有挑战性的新工作中。</p></div></section>
+                            <section id="education" class="scroll-animator scroll-mt-24 bg-white/85 backdrop-blur-sm p-6 sm:p-8 rounded-2xl shadow-sm interactive-section"><h2 class="text-xl sm:text-2xl font-bold text-slate-800 mb-8 stagger-item">教育背景</h2>
+            <div class="flex gap-x-4 stagger-item">
+                <div class="mt-1"><div class="flex h-9 w-9 items-center justify-center rounded-full bg-teal-100 ring-4 ring-white"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="h-5 w-5 text-teal-600"><path d="M22 10v6M2 10l10-5 10 5-10 5z"></path><path d="M6 12v5c0 1.7 2.7 3 6 3s6-1.3 6-3v-5"></path></svg></div></div>
+                <div>
+                    <h3 class="font-semibold text-slate-800">兰州工业学院</h3>
+                    <p class="text-sm text-slate-500 mt-0.5">数字媒体技术 (本科) · 2022 - 2026</p>
+                    <div class="mt-2 text-sm text-slate-600 space-y-1"><p>主修课程: 虚拟交互设计(U3D)、虚拟现实技术、数字媒体编程(C#)、数字图像处理(PS)、影视剪辑(Pr/AE)、3D建模(3DMAX)。</p></div>
+                </div>
+            </div></section>
+                            <section id="experience" class="scroll-animator scroll-mt-24 bg-white/85 backdrop-blur-sm p-6 sm:p-8 rounded-2xl shadow-sm interactive-section"><h2 class="text-xl sm:text-2xl font-bold text-slate-800 mb-8 stagger-item">相关经历</h2><div class="relative border-l-2 border-slate-200 pl-6 space-y-16">
+            <div class="experience-item-static relative stagger-item">
+                <div class="timeline-dot absolute -left-[35px] top-1 flex h-9 w-9 items-center justify-center rounded-full bg-slate-100 ring-4 ring-white"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="h-5 w-5 text-slate-500"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"></rect><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path></svg></div>
+                <div class="pl-4">
+                    <span class="text-sm font-medium text-slate-500">2025.06 - 2025.09</span>
+                    <h3 class="font-semibold text-slate-800 mt-1">视频剪辑 · 合肥视趣网络科技有限公司</h3>
+                    <ul class="mt-2 list-disc list-inside text-sm text-slate-600 space-y-1.5"><li>独立负责美妆、职场垂类达人IP的短视频剪辑，交付超过20条成片。</li><li>精细运营下，2条视频登上热门，单条播放量超5万。</li><li>提炼“前3秒抓痛点”剪辑模版，结合智能字幕与配乐，将视频制作效率提升30%。</li></ul>
+                    <ul class="mt-3 flex flex-wrap gap-2"><li><div class="flex items-center rounded-full bg-teal-400/10 px-3 py-1 text-xs font-medium leading-5 text-teal-700">视频剪辑</div></li><li><div class="flex items-center rounded-full bg-teal-400/10 px-3 py-1 text-xs font-medium leading-5 text-teal-700">剪映</div></li><li><div class="flex items-center rounded-full bg-teal-400/10 px-3 py-1 text-xs font-medium leading-5 text-teal-700">内容运营</div></li></ul>
+                </div>
+            </div>
+            <div class="experience-item-static relative stagger-item">
+                <div class="timeline-dot absolute -left-[35px] top-1 flex h-9 w-9 items-center justify-center rounded-full bg-slate-100 ring-4 ring-white"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="h-5 w-5 text-slate-500"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"></rect><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path></svg></div>
+                <div class="pl-4">
+                    <span class="text-sm font-medium text-slate-500">2023.12 - 2024.02</span>
+                    <h3 class="font-semibold text-slate-800 mt-1">实习剪辑助理 · 西安天尚传媒有限公司</h3>
+                    <ul class="mt-2 list-disc list-inside text-sm text-slate-600 space-y-1.5"><li>负责会议全流程保障，实现12场会议零故障、零重要事项遗漏。</li><li>协助团队进行企业文化与产品推广视频的素材初筛与粗剪。</li><li>运用AE制作简单的动态LOGO，并负责日常视频素材的整理归档。</li></ul>
+                    <ul class="mt-3 flex flex-wrap gap-2"><li><div class="flex items-center rounded-full bg-teal-400/10 px-3 py-1 text-xs font-medium leading-5 text-teal-700">Pr</div></li><li><div class="flex items-center rounded-full bg-teal-400/10 px-3 py-1 text-xs font-medium leading-5 text-teal-700">AE</div></li><li><div class="flex items-center rounded-full bg-teal-400/10 px-3 py-1 text-xs font-medium leading-5 text-teal-700">素材管理</div></li></ul>
+                </div>
+            </div>
+            <div class="experience-item-static relative stagger-item">
+                <div class="timeline-dot absolute -left-[35px] top-1 flex h-9 w-9 items-center justify-center rounded-full bg-slate-100 ring-4 ring-white"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="h-5 w-5 text-slate-500"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"></rect><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path></svg></div>
+                <div class="pl-4">
+                    <span class="text-sm font-medium text-slate-500">2025.05 - 2025.06</span>
+                    <h3 class="font-semibold text-slate-800 mt-1">全程参与 · 项目: 微视频拍摄与实践</h3>
+                    <ul class="mt-2 list-disc list-inside text-sm text-slate-600 space-y-1.5"><li>与团队协作完成1支校园文化主题微视频，从选题、拍摄到剪辑全流程跟进，优化转场与配乐。</li><li>作品在校内展播后获得师生好评，有效提升了视频创作实操能力与团队协作效率。</li></ul>
+                    <ul class="mt-3 flex flex-wrap gap-2"><li><div class="flex items-center rounded-full bg-teal-400/10 px-3 py-1 text-xs font-medium leading-5 text-teal-700">Pr</div></li><li><div class="flex items-center rounded-full bg-teal-400/10 px-3 py-1 text-xs font-medium leading-5 text-teal-700">AE</div></li><li><div class="flex items-center rounded-full bg-teal-400/10 px-3 py-1 text-xs font-medium leading-5 text-teal-700">团队协作</div></li><li><div class="flex items-center rounded-full bg-teal-400/10 px-3 py-1 text-xs font-medium leading-5 text-teal-700">项目管理</div></li></ul>
+                </div>
+            </div></div></section>
+                            <section id="skills" class="scroll-animator scroll-mt-24 bg-white/85 backdrop-blur-sm p-6 sm:p-8 rounded-2xl shadow-sm interactive-section"><h2 class="text-xl sm:text-2xl font-bold text-slate-800 mb-8 stagger-item">技能与证书</h2>
+            <div class="mb-8 last:mb-0 stagger-item">
+                <h3 class="text-md font-semibold text-slate-700 mb-4">专业技能</h3>
+                <div class="flex flex-wrap gap-2.5"><span class="skill-tag-static bg-slate-100 text-slate-600 text-sm font-medium px-4 py-1.5 rounded-md">影视剪辑 (Pr / AE)</span><span class="skill-tag-static bg-slate-100 text-slate-600 text-sm font-medium px-4 py-1.5 rounded-md">后期合成 (AE)</span><span class="skill-tag-static bg-slate-100 text-slate-600 text-sm font-medium px-4 py-1.5 rounded-md">调色</span><span class="skill-tag-static bg-slate-100 text-slate-600 text-sm font-medium px-4 py-1.5 rounded-md">U3D虚拟交互</span><span class="skill-tag-static bg-slate-100 text-slate-600 text-sm font-medium px-4 py-1.5 rounded-md">3D建模 (3DMAX)</span><span class="skill-tag-static bg-slate-100 text-slate-600 text-sm font-medium px-4 py-1.5 rounded-md">数字图像处理 (PS)</span><span class="skill-tag-static bg-slate-100 text-slate-600 text-sm font-medium px-4 py-1.5 rounded-md">C# 编程</span><span class="skill-tag-static bg-slate-100 text-slate-600 text-sm font-medium px-4 py-1.5 rounded-md">Office (Word / Excel / PPT)</span></div>
+            </div>
+            <div class="mb-8 last:mb-0 stagger-item">
+                <h3 class="text-md font-semibold text-slate-700 mb-4">持有证书</h3>
+                <div class="flex flex-wrap gap-2.5"><span class="skill-tag-static bg-slate-100 text-slate-600 text-sm font-medium px-4 py-1.5 rounded-md">全国计算机二级</span><span class="skill-tag-static bg-slate-100 text-slate-600 text-sm font-medium px-4 py-1.5 rounded-md">普通话二级乙等</span><span class="skill-tag-static bg-slate-100 text-slate-600 text-sm font-medium px-4 py-1.5 rounded-md">数字创意建模1+X中级</span><span class="skill-tag-static bg-slate-100 text-slate-600 text-sm font-medium px-4 py-1.5 rounded-md">驾驶证 (C1)</span></div>
+            </div></section>
+                            <section id="portfolio" class="scroll-animator scroll-mt-24 bg-white/85 backdrop-blur-sm p-6 sm:p-8 rounded-2xl shadow-sm interactive-section"><div class="flex justify-between items-center mb-8 flex-wrap gap-4 stagger-item"><h2 class="text-xl sm:text-2xl font-bold text-slate-800">作品集</h2><div id="portfolio-filters-static" class="flex flex-wrap gap-2">
+                                <button data-filter="全部" class="px-4 py-1.5 rounded-md text-sm font-medium transition-all duration-300 bg-teal-500 text-white shadow-md">全部</button>
+                                <button data-filter="实习" class="px-4 py-1.5 rounded-md text-sm font-medium transition-all duration-300 text-slate-600 bg-slate-100">实习</button>
+                                <button data-filter="课程项目" class="px-4 py-1.5 rounded-md text-sm font-medium transition-all duration-300 text-slate-600 bg-slate-100">课程项目</button>
+                            </div></div><div id="portfolio-grid-static" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"></div></section>
+                            <section id="contact" class="scroll-animator scroll-mt-24 bg-white/85 backdrop-blur-sm p-6 sm:p-8 rounded-2xl shadow-sm interactive-section"><h2 class="text-xl sm:text-2xl font-bold text-slate-800 mb-8 stagger-item">联系我</h2><p class="text-slate-600 mb-6 max-w-xl stagger-item">感谢您的阅览。我目前正在积极寻找新的工作机会，如果您认为我的技能和经验与您的团队需求相匹配，期待与您进一步交流。</p><div class="flex flex-col sm:flex-row gap-4 stagger-item"><a href="mailto:1957103955@qq.com" class="group inline-flex items-center justify-center gap-2 rounded-lg bg-teal-500 px-4 py-2.5 text-sm font-semibold text-white shadow-sm"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="h-5 w-5"><rect x="2" y="4" width="20" height="16" rx="2"></rect><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path></svg> 发送邮件</a><a href="tel:17393990096" class="group inline-flex items-center justify-center gap-2 rounded-lg bg-transparent px-4 py-2.5 text-sm font-semibold text-slate-700 ring-1 ring-inset ring-slate-300"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="h-5 w-5"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg> 拨打电话</a></div></section>
+                        </div>
+                    </div></main>
+                    <footer class="py-12 mt-12 text-center text-slate-500 text-sm"><p>&copy; 2025 张龙祥. All Rights Reserved.</p></footer>
+                </div>
+                <div id="modal-container-static"></div>
+                <button id="scroll-top-btn" class="fixed bottom-8 right-8 bg-teal-500 hover:bg-teal-600 text-white w-12 h-12 rounded-full flex items-center justify-center shadow-lg transition-all opacity-0 pointer-events-none"><svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 15l7-7 7 7" /></svg></button>
+                <script>
+            document.addEventListener('DOMContentLoaded', function() {
+                // --- STATE & DATA ---
+                const portfolioState = [];
+
+                // --- UTILITY FUNCTIONS ---
+                const getEmbedUrl = (url) => {
+                    if (!url || typeof url !== 'string') return null;
+                    const youtubeRegex = /(?:https?:\/\/)?(?:www\.)?(?:youtube\.com\/(?:watch\?v=|embed\/)|youtu\.be\/)([\w-]{11})/;
+                    const youtubeMatch = url.match(youtubeRegex);
+                    if (youtubeMatch && youtubeMatch[1]) return 'https://www.youtube.com/embed/' + youtubeMatch[1];
+                    const bilibiliRegex = /(?:https?:\/\/)?(?:www\.)?bilibili\.com\/video\/(BV[a-zA-Z0-9_]+)/;
+                    const bilibiliMatch = url.match(bilibiliRegex);
+                    if (bilibiliMatch && bilibiliMatch[1]) return 'https://player.bilibili.com/player.html?bvid=' + bilibiliMatch[1] + '&page=1&as_wide=1&high_quality=1&danmaku=0&autoplay=0';
+                    return null;
+                };
+
+                // --- INITIALIZATION ---
+                (function initSplashScreen() {
+                    const splashScreen = document.getElementById('splash-screen');
+                    const enterButton = document.getElementById('enter-btn');
+                    const loader = document.getElementById('loader');
+                    const appContent = document.getElementById('app-content');
+                    
+                    if (enterButton && splashScreen && loader && appContent) {
+                        let hasEntered = false;
+                        const enterSite = (e) => {
+                            e.preventDefault();
+                            if (hasEntered) return;
+                            hasEntered = true;
+
+                            splashScreen.style.opacity = '0';
+                            splashScreen.style.pointerEvents = 'none';
+                            setTimeout(() => {
+                                splashScreen.style.display = 'none';
+                                loader.classList.remove('hidden');
+                                loader.style.display = 'flex';
+                                setTimeout(() => {
+                                    loader.style.display = 'none';
+                                    appContent.classList.remove('hidden');
+                                }, 800);
+                            }, 700);
+                        };
+
+                        enterButton.addEventListener('touchstart', enterSite, { passive: false });
+                        enterButton.addEventListener('click', enterSite);
+                    }
+                })();
+
+                (function initScrollBehavior() {
+                    const header = document.getElementById('header');
+                    const scrollTopBtn = document.getElementById('scroll-top-btn');
+                    const navLinks = document.querySelectorAll('header a[href^="#"]');
+                    
+                    window.addEventListener('scroll', () => {
+                        // Header style
+                        if (header) {
+                            if (window.scrollY > 10) header.classList.add('backdrop-blur-lg', 'bg-white/80', 'shadow-sm');
+                            else header.classList.remove('backdrop-blur-lg', 'bg-white/80', 'shadow-sm');
+                        }
+                        // Scroll to top button
+                        if (scrollTopBtn) {
+                           if (window.pageYOffset > 400) scrollTopBtn.classList.remove('opacity-0', 'pointer-events-none');
+                           else scrollTopBtn.classList.add('opacity-0', 'pointer-events-none');
+                        }
+                    }, { passive: true });
+
+                    if(scrollTopBtn) scrollTopBtn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+                    
+                    navLinks.forEach(anchor => {
+                        anchor.addEventListener('click', function (e) {
+                            e.preventDefault();
+                            const targetElement = document.querySelector(this.getAttribute('href'));
+                            if(targetElement) {
+                                const headerOffset = 80;
+                                const elementPosition = targetElement.getBoundingClientRect().top;
+                                const offsetPosition = elementPosition + window.pageYOffset - headerOffset;
+                                window.scrollTo({ top: offsetPosition, behavior: 'smooth' });
+                            }
+                        });
+                    });
+                })();
+
+                (function initScrollAnimations() {
+                    const observer = new IntersectionObserver((entries) => {
+                        entries.forEach(entry => {
+                            if (entry.isIntersecting) {
+                                entry.target.classList.add('is-visible');
+                                const childrenToStagger = entry.target.querySelectorAll('.stagger-item');
+                                childrenToStagger.forEach((child, index) => {
+                                    child.style.transitionDelay = `${150 + index * 100}ms`;
+                                });
+                                observer.unobserve(entry.target);
+                            }
+                        });
+                    }, { threshold: 0.1 });
+                    document.querySelectorAll('.scroll-animator').forEach(el => observer.observe(el));
+                })();
+
+                (function initPortfolioInteraction() {
+                    const filterContainer = document.getElementById('portfolio-filters-static');
+                    const portfolioItems = document.querySelectorAll('.portfolio-item-static');
+                    const portfolioGrid = document.getElementById('portfolio-grid-static');
+
+                    if (filterContainer) {
+                        filterContainer.addEventListener('click', (e) => {
+                            const targetButton = e.target.closest('button');
+                            if (!targetButton) return;
+                            
+                            const filter = targetButton.dataset.filter;
+                            
+                            filterContainer.querySelectorAll('button').forEach(btn => {
+                                btn.className = 'px-4 py-1.5 rounded-md text-sm font-medium transition-all duration-300 hover:-translate-y-0.5 active:scale-95 text-slate-600 bg-slate-100 hover:bg-slate-200';
+                            });
+                            targetButton.className = 'px-4 py-1.5 rounded-md text-sm font-medium transition-all duration-300 hover:-translate-y-0.5 active:scale-95 bg-teal-500 text-white shadow-md';
+
+                            portfolioItems.forEach(item => {
+                                const category = item.dataset.category;
+                                const matches = filter === '全部' || category === filter;
+                                if (!matches) {
+                                    item.style.opacity = '0';
+                                    item.style.transform = 'scale(0.9)';
+                                    setTimeout(() => { item.style.display = 'none'; }, 300);
+                                } else {
+                                    item.style.display = 'block';
+                                    setTimeout(() => { 
+                                        item.style.opacity = '1';
+                                        item.style.transform = 'scale(1)';
+                                    }, 10);
+                                }
+                            });
+                        });
+                    }
+
+                    if(portfolioGrid) {
+                        portfolioGrid.addEventListener('click', (e) => {
+                             const item = e.target.closest('.portfolio-item-static');
+                             if(item) {
+                                 const project = portfolioState.find(p => p.id === Number(item.dataset.projectId));
+                                 if (project) openProjectModal(project);
+                             }
+                        });
+                    }
+                })();
+
+                // --- Modal Logic ---
+                let handleSliderKeyDown = null;
+                const modalContainer = document.getElementById('modal-container-static');
+                
+                const openModal = (content) => {
+                    if(!modalContainer) return;
+                    modalContainer.innerHTML = `<div id="modal-overlay" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 flex justify-center items-center p-4 animate-fade-in"><div id="modal-content" class="bg-white rounded-xl shadow-2xl p-6 md:p-8 w-full max-w-6xl max-h-[90vh] overflow-y-auto relative animate-scale-in ring-1 ring-slate-200/50"><button id="modal-close-btn" class="absolute top-4 right-4 p-2 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-500 hover:text-slate-800 transition-colors z-20" aria-label="关闭弹窗"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-5 h-5"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg></button>${content}</div></div>`;
+                    document.body.style.overflow = 'hidden';
+                    document.getElementById('modal-overlay').addEventListener('click', closeModal);
+                    document.getElementById('modal-content').addEventListener('click', e => e.stopPropagation());
+                    document.getElementById('modal-close-btn').addEventListener('click', closeModal);
+                    window.addEventListener('keydown', handleEscKey);
+                };
+
+                const closeModal = () => {
+                    if(modalContainer) modalContainer.innerHTML = '';
+                    document.body.style.overflow = 'unset';
+                    window.removeEventListener('keydown', handleEscKey);
+                    if (handleSliderKeyDown) {
+                        window.removeEventListener('keydown', handleSliderKeyDown);
+                        handleSliderKeyDown = null;
+                    }
+                };
+                
+                const handleEscKey = (event) => { if (event.key === 'Escape') closeModal(); };
+
+                const openProjectModal = (project) => {
+                    const embedUrl = typeof project.mediaUrl === 'string' ? getEmbedUrl(project.mediaUrl) : null;
+                    let mediaContent = '';
+                    if (embedUrl) mediaContent = `<div class="aspect-video w-full bg-slate-100 rounded-lg"><iframe src="${embedUrl.replace('&autoplay=0', '&autoplay=1')}" class="w-full h-full rounded-lg" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>`;
+                    else if (project.mediaType === 'video') mediaContent = `<video src="${project.mediaUrl}" class="w-full h-auto rounded-lg bg-slate-100" controls autoplay playsinline></video>`;
+                    else {
+                        const imageUrls = Array.isArray(project.mediaUrl) ? project.mediaUrl : [project.mediaUrl];
+                        mediaContent = `
+                            <div class="relative w-full select-none" id="static-image-slider">
+                                <div class="relative aspect-video overflow-hidden rounded-lg bg-slate-100">
+                                    <div id="slider-track" class="flex h-full transition-transform duration-500 ease-in-out" style="transform: translateX(0%);">
+                                        ${imageUrls.map((url, index) => `<div class="w-full h-full flex-shrink-0 flex items-center justify-center"><img src="${url}" alt="${project.title} - Image ${index + 1}" class="max-w-full max-h-full object-contain" /></div>`).join('')}
+                                    </div>
+                                    ${imageUrls.length > 1 ? `<button id="slider-prev" aria-label="上一张图片" class="absolute top-1/2 left-2 -translate-y-1/2 bg-black/40 text-white p-2 rounded-full hover:bg-black/60 transition-colors z-10"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-5 h-5"><polyline points="15 18 9 12 15 6"></polyline></svg></button><button id="slider-next" aria-label="下一张图片" class="absolute top-1/2 right-2 -translate-y-1/2 bg-black/40 text-white p-2 rounded-full hover:bg-black/60 transition-colors z-10"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-5 h-5"><polyline points="9 18 15 12 9 6"></polyline></svg></button>` : ''}
+                                </div>
+                                ${imageUrls.length > 1 ? `<div class="mt-4"><div class="flex justify-center gap-2 flex-wrap">${imageUrls.map((url, index) => `<button class="slider-thumb w-16 h-16 rounded-md overflow-hidden ring-2 ring-offset-2 transition-all duration-300 ${index === 0 ? 'ring-teal-500' : 'ring-transparent hover:ring-teal-500/50'}" data-index="${index}"><img src="${url}" alt="Thumbnail ${index + 1}" class="w-full h-full object-cover" /></button>`).join('')}</div></div>` : ''}
+                            </div>
+                        `;
+                    }
+                    const detailsContent = `<span class="inline-block bg-slate-100 text-slate-600 text-xs font-semibold px-3 py-1 rounded-full mb-3 uppercase tracking-wider">${project.category}</span><h2 class="text-2xl lg:text-3xl font-bold text-slate-800 mb-4">${project.title}</h2><div class="text-slate-600 space-y-4 leading-relaxed"><p><strong class="font-semibold text-slate-700">项目目标:</strong> ${project.purpose}</p></div><div class="mt-6 pt-6 border-t border-slate-200"><h3 class="text-sm font-semibold text-slate-700 mb-3">使用工具:</h3><div class="flex flex-wrap gap-2">${project.tools.split(',').map(tool => `<span class="bg-teal-400/10 text-teal-700 text-sm font-medium px-3 py-1.5 rounded-md">${tool.trim()}</span>`).join('')}</div></div>`;
+                    openModal(`<div class="md:grid md:grid-cols-5 md:gap-x-8 lg:gap-x-12 items-start"><div class="md:col-span-3">${mediaContent}</div><div class="md:col-span-2 mt-6 md:mt-0">${detailsContent}</div></div>`);
+                    if (project.mediaType === 'image') initSlider(project);
+                };
+
+                const initSlider = (project) => {
+                    const slider = document.getElementById('static-image-slider');
+                    if (!slider) return;
+                    let currentIndex = 0;
+                    const imageUrls = Array.isArray(project.mediaUrl) ? project.mediaUrl : [project.mediaUrl];
+                    if (imageUrls.length <= 1) return;
+                    const sliderTrack = document.getElementById('slider-track');
+                    const thumbs = slider.querySelectorAll('.slider-thumb');
+                    const prevBtn = document.getElementById('slider-prev');
+                    const nextBtn = document.getElementById('slider-next');
+                    const updateSlider = () => {
+                        if (sliderTrack) sliderTrack.style.transform = `translateX(-${currentIndex * 100}%)`;
+                        thumbs.forEach((thumb, idx) => thumb.classList.toggle('ring-teal-500', idx === currentIndex));
+                    };
+                    if(prevBtn) prevBtn.addEventListener('click', () => { currentIndex = (currentIndex === 0) ? imageUrls.length - 1 : currentIndex - 1; updateSlider(); });
+                    if(nextBtn) nextBtn.addEventListener('click', () => { currentIndex = (currentIndex === imageUrls.length - 1) ? 0 : currentIndex + 1; updateSlider(); });
+                    thumbs.forEach(thumb => thumb.addEventListener('click', (e) => { const indexAttr = e.currentTarget.getAttribute('data-index'); if (indexAttr) { currentIndex = parseInt(indexAttr, 10); updateSlider(); } }));
+                    handleSliderKeyDown = (e) => { if (e.key === 'ArrowLeft') prevBtn?.click(); else if (e.key === 'ArrowRight') nextBtn?.click(); };
+                    window.addEventListener('keydown', handleSliderKeyDown);
+                };
+            });
+        </script>
+            </body></html>
+        
